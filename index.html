@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <script src="script.js" defer></script>
+    <title>Calculator</title>
+  </head>
+  <body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+      <svg class="theme-toggle-icon" viewBox="0 0 24 24">
+        <path
+          d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13L2,13z M20,13l2,0 c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13L20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2 c0-0.55-0.45-1-1-1S11,1.45,11,2L11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1S11,19.45,11,20L11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41 L5.99,4.58z M18.36,16.95c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0 s0.39-1.03,0-1.41L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0 l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"
+        />
+      </svg>
+    </button>
+    <main class="main">
+      <div class="calculator">
+        <div class="screen">
+          <div class="screen-last" id="lastOperationScreen"></div>
+          <div class="screen-current" id="currentOperationScreen">0</div>
+        </div>
+        <div class="buttons-grid">
+          <button class="btn btn-red span-2" id="clearBtn" onclick="this.blur();">CLEAR</button>
+          <button class="btn btn-blue span-2" id="deleteBtn" onclick="this.blur();">DELETE</button>
+          <button class="btn" onclick="this.blur();" data-operator>÷</button>
+
+          <button class="btn" onclick="this.blur();" data-unary="sin">sin</button>
+          <button class="btn" onclick="this.blur();" data-unary="cos">cos</button>
+          <button class="btn" onclick="this.blur();" data-unary="tan">tan</button>
+          <button class="btn" onclick="this.blur();" data-unary="log">log</button>
+          <button class="btn" onclick="this.blur();" data-unary="ln">ln</button>
+
+          <button class="btn" onclick="this.blur();" data-number>7</button>
+          <button class="btn" onclick="this.blur();" data-number>8</button>
+          <button class="btn" onclick="this.blur();" data-number>9</button>
+          <button class="btn" onclick="this.blur();" data-operator>×</button>
+          <button class="btn" onclick="this.blur();" data-unary="sqrt">√</button>
+
+          <button class="btn" onclick="this.blur();" data-number>4</button>
+          <button class="btn" onclick="this.blur();" data-number>5</button>
+          <button class="btn" onclick="this.blur();" data-number>6</button>
+          <button class="btn" onclick="this.blur();" data-operator>−</button>
+          <button class="btn" onclick="this.blur();" data-unary="sqr">x²</button>
+
+          <button class="btn" onclick="this.blur();" data-number>1</button>
+          <button class="btn" onclick="this.blur();" data-number>2</button>
+          <button class="btn" onclick="this.blur();" data-number>3</button>
+          <button class="btn" onclick="this.blur();" data-operator>+</button>
+          <button class="btn" onclick="this.blur();" data-operator="^">x^y</button>
+
+          <button class="btn" id="pointBtn" onclick="this.blur();">.</button>
+          <button class="btn" onclick="this.blur();" data-number>0</button>
+          <button class="btn" id="equalsBtn" onclick="this.blur();">=</button>
+          <button class="btn" onclick="this.blur();" data-constant="PI">π</button>
+          <button class="btn" onclick="this.blur();" data-constant="E">e</button>
+
+          <button class="btn" onclick="this.blur();" data-unary="factorial">!</button>
+          <button class="btn" onclick="this.blur();" data-operator="%">%</button>
+          <button class="btn" onclick="this.blur();" data-unary="reciprocal">1/x</button>
+          <button class="btn" onclick="this.blur();" data-unary="abs">abs</button>
+          <button class="btn" onclick="this.blur();" data-operator="^">^</button>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>
+        Copyright ©
+        <script>
+          document.write(new Date().getFullYear());
+        </script>
+        Moti Abe
+      </p>
+      <a href="https://github.com/michalosman" target="_blank">
+        <img class="github-logo" src="github-mark.svg" />
+      </a>
+    </footer>
+  </body>
+</html>
